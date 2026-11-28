@@ -1,0 +1,32 @@
+digraph G {
+  rankdir=LR;
+  graph [bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.42"];
+  node [shape=box, style="rounded", fontname="Arial", fontsize=11, margin="0.1,0.06"];
+  edge [fontname="Arial", fontsize=9];
+
+  Participant [label="Participant"];
+  UI [label="Submission UI"];
+  Controller [label="Submission\nController"];
+  Service [label="Submission\nService"];
+  Scanner [label="Upload\nscanner"];
+  Repo [label="Submission\nRepository"];
+  DB [label="SQLite", shape=cylinder];
+
+  Participant -> UI [label="link and file"];
+  UI -> Controller [label="POST submission"];
+  Controller -> Service [label="submitProject()"];
+  Service -> Scanner [label="scan first"];
+  Scanner -> Service [label="clean or rejected"];
+  Service -> Repo [label="check deadline"];
+  Repo -> DB [label="query"];
+
+  Service -> Repo [label="store version"];
+  Repo -> DB [label="transaction"];
+  Service -> Controller [label="receipt"];
+  Controller -> UI [label="201 + time"];
+  UI -> Participant [label="receipt"];
+
+  Service -> Controller [label="refused"];
+  Controller -> UI [label="file or deadline"];
+  UI -> Participant [label="nothing stored"];
+}

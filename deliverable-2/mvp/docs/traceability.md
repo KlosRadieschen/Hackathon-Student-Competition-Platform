@@ -17,7 +17,7 @@
 | UC3 extension 2a "organizer notified to reassign" | Dashboard banner and **Needs reassignment** badge on the submission; the conflicted judge cannot be reassigned to it. |
 | FR5 invite via code/link | Invite code and invite link `/?invite=CODE`, which pre-fills the join form. |
 | NFR2 performance | `npm run load-test`: 200 teams in a 10 s deadline rush, p95 29 ms; 200 simultaneous re-submissions, none lost. See PERFORMANCE.md. |
-| NFR4 usability | `npm run mobile-check`: every dashboard fits a 390 px phone screen. The 5-minute join-and-register goal is measured with real users using USABILITY_CHECK.md. |
+| NFR4 usability | `npm run mobile-check`: every dashboard fits a 390 px phone screen. The 5-minute join-and-register protocol is written in USABILITY_CHECK.md; the timed runs with new users are not filled in yet. |
 | NFR1 uploaded files scanned | Every artifact is checked for the EICAR malware test signature and for content that does not match its extension; ClamAV also scans it when installed. |
 | NFR3 daily backups | Automatic backup of the database and artifacts at startup (if older than 24 h) and every 24 h; newest 14 kept; admin can back up on demand. |
 | Admin story 1: change roles, reset accounts | Admin dashboard changes roles (not their own; not for participants still in a team) and resets accounts to a one-off temporary password. Both are audited. |

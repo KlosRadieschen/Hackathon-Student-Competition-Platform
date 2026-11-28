@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR;
+  graph [bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.45"];
+  node [shape=box, style="rounded", fontname="Arial", fontsize=11, margin="0.1,0.06"];
+  edge [fontname="Arial", fontsize=9];
+
+  Participant [label="Participant"];
+  UI [label="Participant UI"];
+  Controller [label="Registration\nController"];
+  Service [label="Registration\nService"];
+  Repo [label="Registration\nRepository"];
+  DB [label="SQLite", shape=cylinder];
+
+  Participant -> UI [label="select challenge"];
+  UI -> Controller [label="POST register"];
+  Controller -> Service [label="registerTeam()"];
+  Service -> Repo [label="check eligibility"];
+  Repo -> DB [label="query"];
+
+  Service -> Repo [label="save registration"];
+  Repo -> DB [label="insert + audit"];
+  Service -> Controller [label="registered"];
+  Controller -> UI [label="201 registered"];
+  UI -> Participant [label="confirmed"];
+
+  Service -> Controller [label="refused"];
+  Controller -> UI [label="409 + reason"];
+  UI -> Participant [label="size or full"];
+}
